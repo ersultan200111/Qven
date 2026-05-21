@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Абылай хан • Қазақ хандығының ұлы билеушісі</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: #1e3a8a;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .timeline-item {
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: -20px;
+            width: 3px;
+            background: #bfdbfe;
+        }
+        
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .section-header {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #1e40af, #3b82f6);
+            border-radius: 3px;
+        }
+
+        .fact-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .fact-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+    <!-- Navbar -->
+    <nav class="bg-white border-b sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-10 h-10 bg-blue-900 rounded-xl flex items-center justify-center">
+                    <i class="fa-solid fa-landmark text-white text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-2xl tracking-tight">Абылай хан</span>
+                </div>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                <a href="#bio" class="hover:text-blue-700 transition-colors">Өмірбаяны</a>
+                <a href="#timeline" class="hover:text-blue-700 transition-colors">Уақыт сызығы</a>
+                <a href="#policy" class="hover:text-blue-700 transition-colors">Саясаты</a>
+                <a href="#legacy" class="hover:text-blue-700 transition-colors">Мұрасы</a>
+            </div>
+
+            <div class="flex items-center gap-x-3">
+                <button onclick="window.print()" 
+                        class="px-4 py-2 text-sm font-medium flex items-center gap-x-2 border border-slate-300 rounded-xl hover:bg-slate-100 transition-colors">
+                    <i class="fa-solid fa-print"></i>
+                    <span class="hidden sm:inline">Басып шығару</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-br from-blue-950 to-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-6 pt-16 pb-20">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 px-4 py-1.5 rounded-full text-sm mb-6">
+                    <i class="fa-solid fa-globe"></i>
+                    <span>Қазақ хандығы • XVIII ғасыр</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold tracking-tighter leading-none mb-4 heading-font">
+                    Абылай хан
+                </h1>
+                <p class="text-2xl text-blue-200 font-light mb-8">
+                    Қазақ хандығын біріктірген ұлы билеуші
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#timeline" 
+                       class="inline-flex items-center justify-center gap-x-2 bg-white text-blue-950 px-8 py-4 rounded-2xl font-semibold hover:bg-blue-50 transition-all active:scale-[0.985]">
+                        <span>Уақыт сызығын қарау</span>
+                    </a>
+                    <a href="#bio" 
+                       class="inline-flex items-center justify-center gap-x-2 border border-white/30 hover:bg-white/10 px-8 py-4 rounded-2xl font-medium transition-all">
+                        <span>Толығырақ оқу</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quick Facts -->
+    <div class="max-w-6xl mx-auto px-6 -mt-8 relative z-10">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-3xl p-6 shadow-sm border">
+                <div class="text-sm text-slate-500">Туған жылы</div>
+                <div class="text-3xl font-semibold mt-1">1711</div>
+            </div>
+            <div class="bg-white rounded-3xl p-6 shadow-sm border">
+                <div class="text-sm text-slate-500">Қайтыс болған жылы</div>
+                <div class="text-3xl font-semibold mt-1">1781</div>
+            </div>
+            <div class="bg-white rounded-3xl p-6 shadow-sm border">
+                <div class="text-sm text-slate-500">Билік еткен жылдары</div>
+                <div class="text-3xl font-semibold mt-1">1771–1781</div>
+            </div>
+            <div class="bg-white rounded-3xl p-6 shadow-sm border">
+                <div class="text-sm text-slate-500">Титулы</div>
+                <div class="text-3xl font-semibold mt-1">Хан</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biography Section -->
+    <section id="bio" class="max-w-6xl mx-auto px-6 pt-16">
+        <div class="max-w-3xl">
+            <h2 class="section-header text-4xl font-bold tracking-tight mb-6">Өмірбаяны</h2>
+            
+            <div class="prose prose-lg max-w-none text-slate-700">
+                <p class="text-xl leading-relaxed">
+                    <strong>Абылай хан</strong> (шын аты — Әбілмансұр) — XVIII ғасырдағы қазақ халқының ең көрнекті мемлекет қайраткерлерінің бірі. 
+                    Ол қиын-қыстау кезеңде Қазақ хандығын сыртқы жаулардан қорғап, ішкі бірлікті нығайтуға бар күшін салды.
+                </p>
+                
+                <p class="mt-4">
+                    Шыңғыс ханның ұрпағы, Төле би мен Қазыбек бидің замандасы. Жас кезінен бастап әскери іске қабілеттілігімен танылды. 
+                    Жоңғар шапқыншылығы кезінде халықты топтастырып, ерлік көрсетті. "Сабалақ" лақап атымен де танымал болған.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="max-w-6xl mx-auto px-6 pt-16">
+        <h2 class="section-header text-4xl font-bold tracking-tight mb-8">Уақыт сызығы</h2>
+        
+        <div class="space-y-8">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item flex gap-6">
+                <div class="w-8 h-8 bg-blue-900 text-white rounded-full flex-shrink-0 flex items-center justify-center font-bold z-10">1711</div>
+                <div class="flex-1 pt-1">
+                    <h3 class="font-semibold text-xl">Туған жылы</h3>
+                    <p class="text-slate-600 mt-1">Әбілмансұр (Абылай) Түркістан маңында дүниеге келді.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item flex gap-6">
+                <div class="w-8 h-8 bg-blue-900 text-white rounded-full flex-shrink-0 flex items-center justify-center font-bold z-10">1740</div>
+                <div class="flex-1 pt-1">
+                    <h3 class="font-semibold text-xl">Әскери жетістіктері</h3>
+                    <p class="text-slate-600 mt-1">Жоңғарларға қарсы күресте ерлік көрсетіп, халық арасында беделге ие болды.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item flex gap-6">
+                <div class="w-8 h-8 bg-blue-900 text-white rounded-full flex-shrink-0 flex items-center justify-center font-bold z-10">1771</div>
+                <div class="flex-1 pt-1">
+                    <h3 class="font-semibold text-xl">Хан сайлануы</h3>
+                    <p class="text-slate-600 mt-1">Қазақ хандығының ханы болып сайланды. Билікті нығайтуға кірісті.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item flex gap-6">
+                <div class="w-8 h-8 bg-blue-900 text-white rounded-full flex-shrink-0 flex items-center justify-center font-bold z-10">1781</div>
+                <div class="flex-1 pt-1">
+                    <h3 class="font-semibold text-xl">Қайтыс болуы</h3>
+                    <p class="text-slate-600 mt-1">Абылай хан 70 жасында қайтыс болды. Оның билігі қазақ тарихындағы маңызды кезең болып саналады.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policy Section -->
+    <section id="policy" class="max-w-6xl mx-auto px-6 pt-16">
+        <h2 class="section-header text-4xl font-bold tracking-tight mb-8">Ішкі және сыртқы саясаты</h2>
+        
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- Internal Policy -->
+            <div class="bg-white border rounded-3xl p-8">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-users text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold">Ішкі саясат</h3>
+                </div>
+                <ul class="space-y-3 text-slate-700">
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-600 mt-1.5"></i> <span>Қазақ руларын біріктіруге ұмтылды</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-600 mt-1.5"></i> <span>Әділетті билік жүргізуге тырысты</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-emerald-600 mt-1.5"></i> <span>Дәстүрлі құқықтық нормаларды сақтады</span></li>
+                </ul>
+            </div>
+
+            <!-- Foreign Policy -->
+            <div class="bg-white border rounded-3xl p-8">
+                <div class="flex items-center gap-x-3 mb-5">
+                    <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-globe text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold">Сыртқы саясат</h3>
+                </div>
+                <ul class="space-y-3 text-slate-700">
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-amber-600 mt-1.5"></i> <span>Ресей империясымен тепе-теңдік саясатын жүргізді</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-amber-600 mt-1.5"></i> <span>Цин империясымен (Қытай) дипломатиялық қарым-қатынас орнатты</span></li>
+                    <li class="flex gap-3"><i class="fa-solid fa-check text-amber-600 mt-1.5"></i> <span>Қазақ жерін сыртқы агрессиядан қорғады</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy -->
+    <section id="legacy" class="max-w-6xl mx-auto px-6 pt-16 pb-20">
+        <h2 class="section-header text-4xl font-bold tracking-tight mb-8">Мұрасы</h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="fact-card bg-white border rounded-3xl p-7">
+                <i class="fa-solid fa-landmark text-3xl text-blue-800 mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Мемлекеттік қайраткер</h4>
+                <p class="text-slate-600">Қазақ хандығын уақытша біріктіріп, халықтың бірлігін сақтауға үлкен үлес қосты.</p>
+            </div>
+            
+            <div class="fact-card bg-white border rounded-3xl p-7">
+                <i class="fa-solid fa-handshake text-3xl text-blue-800 mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Дипломат</h4>
+                <p class="text-slate-600">Күрделі геосаяси жағдайда икемді саясат жүргізіп, қазақ жерін сақтап қалуға тырысты.</p>
+            </div>
+            
+            <div class="fact-card bg-white border rounded-3xl p-7">
+                <i class="fa-solid fa-book text-3xl text-blue-800 mb-4"></i>
+                <h4 class="font-semibold text-xl mb-2">Тарихи тұлға</h4>
+                <p class="text-slate-600">Қазақ тарихындағы ең маңызды тұлғалардың бірі ретінде бүгінгі күнге дейін құрметтеледі.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center text-sm">
+            <p>Бұл материал 5–9 сынып оқушыларына арналған білім беру мақсатында дайындалды.</p>
+            <p class="mt-1">Абылай хан — қазақ халқының тарихындағы ұлы тұлға.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        console.log('%c[SuperUstaz] Абылай хан беті сәтті жүктелді', 'color:#64748b');
+    </script>
+</body>
+</html>
